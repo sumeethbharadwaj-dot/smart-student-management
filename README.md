@@ -1,20 +1,41 @@
 # Smart Student Management System
 
-A Java-based Student Management System built using Spring Boot, Spring Data JPA, and MySQL. This project provides REST APIs to manage student records with CRUD operations, search functionality, input validation, and centralized exception handling.
+A full-stack Student Management System built using Java, Spring Boot, Spring Data JPA, MySQL-compatible TiDB, and HTML, CSS, and JavaScript.
+
+The application allows users to manage student records through a web-based dashboard and REST APIs. It includes CRUD operations, search and department filtering, input validation, and centralized exception handling.
+
+## Live Application
+
+- **Live Dashboard:** https://smart-student-management-bxbs.onrender.com
+- **Live REST API:** https://smart-student-management-bxbs.onrender.com/api/students
+- **GitHub Repository:** https://github.com/sumeethbharadwaj-dot/smart-student-management
+
+The application is deployed on Render and connected to a TiDB Cloud database.
 
 ## Features
 
-- Add new student records
-- Retrieve all students
-- Retrieve a student by ID
-- Update student information
-- Delete student records
-- Search students by name
-- Filter students by department
-- Validate student input
-- Prevent duplicate email addresses
-- Centralized exception handling
-- Store student information in MySQL
+### Student Management
+- Add new student records.
+- View all registered students.
+- Retrieve a student by ID.
+- Update student information.
+- Delete student records.
+- Search students by name.
+- Filter students by department.
+
+### Dashboard
+- View total registered students.
+- View year-wise student counts.
+- Display student records in a table.
+- Add, edit, and delete students through the web interface.
+- Refresh and retrieve records from the cloud database.
+
+### Backend
+- RESTful API development.
+- Input validation.
+- Prevent duplicate email addresses.
+- Centralized exception handling.
+- Database integration using Spring Data JPA and Hibernate.
 
 ## Technology Stack
 
@@ -25,9 +46,15 @@ A Java-based Student Management System built using Spring Boot, Spring Data JPA,
 | Spring Web | REST API development |
 | Spring Data JPA | Database operations |
 | Hibernate | ORM |
-| MySQL 8 | Database |
+| MySQL 8 | Local database |
+| TiDB Cloud | Cloud database |
+| HTML5 | Frontend structure |
+| CSS3 | Frontend styling |
+| JavaScript | Frontend functionality |
 | Maven | Build and dependency management |
 | Postman | API testing |
+| Docker | Application containerization |
+| Render | Application deployment |
 | Git & GitHub | Version control |
 
 ## Project Structure
@@ -45,33 +72,37 @@ smart-student-management/
 │   │   │   └── SmartStudentManagementApplication.java
 │   │   └── resources/
 │   │       ├── application-example.properties
-│   │       ├── static/
-│   │       └── templates/
+│   │       └── static/
+│   │           ├── index.html
+│   │           ├── style.css
+│   │           └── script.js
 │   └── test/
+├── certificates/
+├── .dockerignore
+├── .gitignore
+├── Dockerfile
 ├── pom.xml
 └── README.md
 ```
 
 ## Database Configuration
 
-1. Install MySQL Server.
+### Local MySQL Setup
+
+1. Install Java 21 and MySQL 8.
 2. Create the database:
 
 ```sql
 CREATE DATABASE smart_student_db;
 ```
 
-3. Create your local configuration file by copying the example file.
-
-On Windows PowerShell:
+3. Create your local configuration file:
 
 ```powershell
 Copy-Item src/main/resources/application-example.properties src/main/resources/application.properties
 ```
 
-4. Open `application.properties` and enter your own MySQL username and password.
-
-Example:
+4. Configure your local MySQL connection in `application.properties`:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/smart_student_db
@@ -82,11 +113,24 @@ spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.open-in-view=false
 ```
 
-**Security:** The actual `application.properties` file is excluded from Git using `.gitignore`. Never upload your real database credentials to GitHub.
+Use your own database credentials. Never commit real credentials to GitHub.
 
-## How to Run the Project
+### Cloud Database
+
+The deployed application uses TiDB Cloud, which is compatible with MySQL.
+
+Database connection settings are supplied through environment variables:
+
+- `DB_URL`
+- `DB_USERNAME`
+- `DB_PASSWORD`
+
+These are configured in the Render service settings and are not stored in the public repository.
+
+## How to Run Locally
 
 ### Prerequisites
 
@@ -94,19 +138,19 @@ spring.jpa.properties.hibernate.format_sql=true
 - MySQL 8
 - Git
 
-### Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/sumeethbharadwaj-dot/smart-student-management.git
 ```
 
-### Navigate to the project
+### Navigate to the Project
 
 ```bash
 cd smart-student-management
 ```
 
-### Build the application
+### Build the Application
 
 Windows PowerShell:
 
@@ -114,19 +158,21 @@ Windows PowerShell:
 .\mvnw.cmd clean verify
 ```
 
-### Run the application
+### Run the Application
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-The backend runs at:
+Open the application:
 
-`http://localhost:8080`
+http://localhost:8080
 
 ## REST API Endpoints
 
-Base URL: `http://localhost:8080/api/students`
+Local API base URL:
+
+`http://localhost:8080/api/students`
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -159,21 +205,29 @@ Base URL: `http://localhost:8080/api/students`
 - Year of study must be between 1 and 4.
 - Centralized exception handling provides meaningful API error responses.
 
+## Deployment
+
+The application is deployed using:
+
+- **Render:** Hosts the Spring Boot application.
+- **Docker:** Packages the application.
+- **TiDB Cloud:** Provides the cloud database.
+- **GitHub:** Stores the source code and deployment configuration.
+
 ## Future Enhancements
 
-- Student attendance management
-- Admin dashboard
-- User authentication and authorization
-- Frontend integration
-- Pagination and sorting
-- Student performance reports
+- Student attendance management.
+- Pagination and sorting.
+- Student performance reports.
+- Improved dashboard analytics.
+- Read-only public demonstration mode.
 
 ## Author
 
 **Sumeeth Bharadwaj**
 
-GitHub: [sumeethbharadwaj-dot](https://github.com/sumeethbharadwaj-dot)
+- GitHub: https://github.com/sumeethbharadwaj-dot
 
 ---
 
-*This project is being developed as a practical learning project to strengthen Java, Spring Boot, REST API, and database development skills.*
+*Built as a practical full-stack development project to strengthen Java, Spring Boot, REST API, database management, and deployment skills.*

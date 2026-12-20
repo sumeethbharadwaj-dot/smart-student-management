@@ -12,6 +12,10 @@ The application allows users to manage student records through a web-based dashb
 
 The application is deployed on Render and connected to a TiDB Cloud database.
 
+## Application Screenshot
+
+![Smart Student Management Dashboard](screenshots/dashboard.png.png)
+
 ## Features
 
 ### Student Management
@@ -77,7 +81,8 @@ smart-student-management/
 │   │           ├── style.css
 │   │           └── script.js
 │   └── test/
-├── certificates/
+├── screenshots/
+│   └── dashboard.png.png
 ├── .dockerignore
 ├── .gitignore
 ├── Dockerfile

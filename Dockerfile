@@ -4,8 +4,9 @@ WORKDIR /app
 
 COPY . .
 
-RUN chmod +x mvnw
-RUN ./mvnw -B clean package -DskipTests
+RUN cp src/main/resources/application-example.properties src/main/resources/application.properties
+
+RUN mvn -B clean package -DskipTests
 
 FROM eclipse-temurin:21-jre
 

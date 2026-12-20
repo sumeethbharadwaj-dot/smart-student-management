@@ -33,3 +33,6 @@ build/
 .vscode/
 # Protect local database credentials
 src/main/resources/application.properties
+# Protect local TiDB certificate
+certificates/
+*.pem

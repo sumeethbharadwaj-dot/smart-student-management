@@ -1,0 +1,7 @@
+.git
+.gitignore
+.vscode/
+target/
+certificates/
+src/main/resources/application.properties
+*.pem
